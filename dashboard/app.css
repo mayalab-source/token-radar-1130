@@ -110,7 +110,7 @@ tbody tr[data-selected="true"] { background: color-mix(in srgb, var(--accent) 8%
   overflow-y: auto; transform: translateX(0); transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
 }
 .detail[hidden] { display: none; }
-.detail { margin: 0 0 0 auto; max-height: 100%; }
+.detail { margin: 0 0 0 auto; max-height: 100%; width: min(640px, 46vw); }
 .detail::backdrop { background: rgba(22, 33, 28, 0.28); }
 .detail-head { display: flex; align-items: start; justify-content: space-between; gap: var(--step-4); }
 .detail-head > div { min-width: 0; }
@@ -145,3 +145,8 @@ tbody tr[data-selected="true"] { background: color-mix(in srgb, var(--accent) 8%
 .cal th { text-align: left; font-weight: 600; padding: 6px 8px; border-bottom: 1px solid rgba(148, 163, 184, .35); }
 .cal td { padding: 5px 8px; border-bottom: 1px solid rgba(148, 163, 184, .16); }
 .cal .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Readable number columns: a growth figure and an age never share a cramped cell. */
+.table-wrap th:nth-child(4), .table-wrap td:nth-child(4) { min-width: 88px; }
+.table-wrap th:nth-child(5), .table-wrap td:nth-child(5) { min-width: 72px; }
+.table-wrap th:nth-child(3), .table-wrap td:nth-child(3) { min-width: 96px; }
